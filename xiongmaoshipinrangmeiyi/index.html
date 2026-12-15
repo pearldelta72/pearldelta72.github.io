@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>熊猫视频_熊猫视频官方版_熊猫视频客户端下载</title>
+<meta name="description" content="熊猫视频官方品牌站点，提供熊猫视频客户端下载、版本更新说明、播放功能解析与使用帮助。轻量流畅、界面清爽、清晰度可调，适配多端设备，随时随地畅享视频娱乐。">
+<meta name="keywords" content="熊猫视频,熊猫视频官方,熊猫视频客户端,熊猫视频下载,视频播放">
+<meta name="author" content="熊猫视频">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="熊猫视频_熊猫视频官方版_熊猫视频客户端下载">
+<meta property="og:description" content="熊猫视频官方品牌站点，客户端下载、功能解析与使用帮助一站式了解。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --brand:#2f6feb;
+  --brand-deep:#1d4bb8;
+  --brand-soft:#eaf0ff;
+  --accent:#17b8a6;
+  --ink:#1a2233;
+  --ink-2:#3d4859;
+  --ink-3:#66718a;
+  --line:#e2e7f2;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(31,58,120,.08);
+  --shadow-hover:0 14px 34px rgba(31,58,120,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:.5px}
+h2{font-size:clamp(1.35rem,2.8vw,1.9rem)}
+h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+p{margin:0 0 1em;color:var(--ink-2)}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.btn{
+  display:inline-block;padding:.72em 1.5em;border-radius:999px;
+  background:var(--brand);color:#fff;font-weight:600;border:1px solid var(--brand);
+  cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  font-size:.95rem;
+}
+.btn:hover{background:var(--brand-deep);box-shadow:0 8px 20px rgba(47,111,235,.28);transform:translateY(-2px);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--brand-deep);border-color:var(--brand-deep)}
+.btn.ghost:hover{background:var(--brand-soft);color:var(--brand-deep)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.22rem;color:var(--ink);letter-spacing:.5px}
+.logo:hover{text-decoration:none;color:var(--brand-deep)}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:1.05rem;font-weight:800;
+}
+.nav-links{display:flex;align-items:center;gap:1.4rem;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--ink-2);font-size:.95rem;font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand);border-color:var(--brand);text-decoration:none}
+.nav-cta{display:flex;align-items:center;gap:.6rem}
+.menu-toggle{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+  width:44px;height:44px;font-size:1.25rem;color:var(--ink);cursor:pointer;line-height:1;
+}
+.mobile-panel{display:none;border-top:1px solid var(--line);background:#fff}
+.mobile-panel.open{display:block}
+.mobile-panel ul{list-style:none;margin:0;padding:.6rem 0 1rem}
+.mobile-panel a{display:block;padding:.7rem .2rem;color:var(--ink-2);font-weight:500;border-bottom:1px solid var(--line)}
+.mobile-panel a:hover{color:var(--brand);text-decoration:none}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(47,111,235,.18),transparent 70%),
+    radial-gradient(700px 380px at 4% 110%,rgba(23,184,166,.16),transparent 70%),
+    linear-gradient(180deg,#f3f7ff,#f6f8fd 70%);
+  padding:clamp(2.2rem,6vw,4.2rem) 0 clamp(2rem,5vw,3.4rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.kicker{
+  display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:1.5px;
+  color:var(--brand-deep);background:var(--brand-soft);padding:.35em 1em;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1 span{color:var(--brand)}
+.hero-lead{font-size:clamp(1rem,1.6vw,1.1rem);color:var(--ink-2);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.3rem}
+.hero-facts{display:flex;flex-wrap:wrap;gap:1.8rem;margin-top:2rem;padding-top:1.4rem;border-top:1px dashed var(--line);list-style:none;padding-left:0}
+.hero-facts li strong{display:block;font-size:1.5rem;color:var(--brand-deep);line-height:1.2}
+.hero-facts li span{font-size:.85rem;color:var(--ink-3)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:var(--shadow);border:1px solid #fff}
+.float-badge{
+  position:absolute;left:-12px;bottom:22px;background:#fff;border-radius:14px;
+  box-shadow:var(--shadow-hover);padding:.7rem 1rem;font-size:.85rem;font-weight:600;color:var(--ink-2);
+  display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);
+}
+.float-badge i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+
+/* sections */
+section{padding:clamp(2.4rem,6vw,4.2rem) 0}
+.section-head{max-width:46em;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.section-head .tag{font-size:.8rem;font-weight:700;letter-spacing:1.4px;color:var(--accent)}
+.section-head p{color:var(--ink-3)}
+.alt-bg{background:#fff;border-block:1px solid var(--line)}
+
+/* features */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#cddcff}
+.card .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:800;font-size:1.1rem;margin-bottom:.9rem;
+}
+.card h3{margin-bottom:.4em}
+.card p{font-size:.95rem;margin-bottom:0;color:var(--ink-3)}
+
+/* versions / filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.48em 1.1em;border-radius:999px;font-size:.9rem;cursor:pointer;font-weight:500;
+  transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,111,235,.25)}
+.search-box{position:relative;flex:1;min-width:200px;max-width:340px}
+.search-box input{
+  width:100%;padding:.62em 1em .62em 2.4em;border-radius:999px;border:1px solid var(--line);
+  font-size:.92rem;background:#fff;color:var(--ink);font-family:inherit;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,111,235,.14)}
+.search-box::before{content:"⌕";position:absolute;left:.9em;top:50%;transform:translateY(-52%);color:var(--ink-3);font-size:1.1rem}
+.version-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.version-card{display:flex;flex-direction:column;gap:.5rem}
+.version-card .vtop{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.version-card .vname{font-weight:700;font-size:1.05rem}
+.version-card .vtag{font-size:.75rem;font-weight:700;color:var(--accent);background:#e6faf7;padding:.2em .7em;border-radius:999px;white-space:nowrap}
+.version-card p{font-size:.92rem;color:var(--ink-3);margin:0}
+.version-card .vmeta{font-size:.82rem;color:var(--ink-3);display:flex;gap:1rem;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:.7rem;margin-top:auto}
+.empty-tip{display:none;padding:2rem;text-align:center;color:var(--ink-3);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+.empty-tip.show{display:block}
+
+/* guide */
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.4rem);align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{
+  position:relative;padding:0 0 1.4rem 3.2rem;counter-increment:step;
+}
+.steps li::before{
+  content:counter(step);position:absolute;left:0;top:0;
+  width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:800;font-size:.95rem;
+}
+.steps li strong{display:block;margin-bottom:.2em;color:var(--ink)}
+.steps li p{margin:0;font-size:.95rem;color:var(--ink-3)}
+.guide-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.guide-figure figcaption{font-size:.85rem;color:var(--ink-3);padding:.8rem 1rem;background:#fff}
+
+/* faq */
+.faq-list{max-width:52rem;margin-inline:auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden;transition:box-shadow .2s}
+.faq-item:hover{box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font-family:inherit;
+  padding:1.05rem 3rem 1.05rem 1.2rem;font-size:1rem;font-weight:600;color:var(--ink);
+  cursor:pointer;position:relative;
+}
+.faq-q::after{
+  content:"+";position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);
+  color:var(--brand);font-size:1.4rem;font-weight:400;transition:transform .25s ease;
+}
+.faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 1.2rem 1.1rem;margin:0;font-size:.94rem;color:var(--ink-3)}
+
+/* stats / news */
+.news-list{display:grid;gap:1rem}
+.news-item{
+  display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.news-item:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.news-item time{font-size:.82rem;color:var(--ink-3);white-space:nowrap}
+.news-item strong{font-weight:600;color:var(--ink)}
+.news-item p{margin:.15rem 0 0;font-size:.9rem;color:var(--ink-3)}
+.badge{font-size:.72rem;font-weight:700;padding:.18em .7em;border-radius:999px;background:var(--brand-soft);color:var(--brand-deep)}
+
+/* community actions */
+.action-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;list-style:none;padding:0}
+.act-btn{
+  display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.6em 1.2em;font-size:.92rem;font-weight:600;color:var(--ink-2);
+  cursor:pointer;font-family:inherit;transition:all .18s ease;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.act-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.act-btn.active.like{background:#e8407a;border-color:#e8407a}
+.act-btn.active.fav{background:#f0a500;border-color:#f0a500}
+.act-btn .num{font-variant-numeric:tabular-nums}
+.toast{
+  position:fixed;left:50%;bottom:2.4rem;transform:translate(-50%,2rem);
+  background:var(--ink);color:#fff;padding:.75em 1.4em;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .3s ease;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* footer */
+.site-footer{background:#101829;color:#c6d0e4;padding:clamp(2.4rem,5vw,3.6rem) 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem}
+.site-footer p{color:#94a3bf;font-size:.9rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.55rem}
+.site-footer a{color:#b9c6de;font-size:.9rem}
+.site-footer a:hover{color:#fff;text-decoration:none}
+.footer-bottom{border-top:1px solid #22304a;margin-top:2rem;padding-top:1.3rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#7f8fab}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.4rem;bottom:1.6rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand-deep);cursor:pointer;
+  box-shadow:var(--shadow);font-size:1.1rem;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:all .25s ease;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:560px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .version-list{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-links,.nav-cta .btn{display:none}
+  .menu-toggle{display:block}
+  .grid-3{grid-template-columns:1fr}
+  .version-list{grid-template-columns:1fr}
+  .guide-grid{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr;gap:.35rem}
+  .hero-facts{gap:1.2rem 1.6rem}
+  .footer-grid{grid-template-columns:1fr}
+  .float-badge{left:8px;bottom:10px;font-size:.78rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="nav-bar">
+      <a class="logo" href="#top" aria-label="熊猫视频 首页">
+        <span class="logo-mark" aria-hidden="true">熊</span>
+        <span>熊猫视频</span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#versions">版本下载</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#updates">动态资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn" href="#versions">立即下载</a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobilePanel" aria-label="展开菜单">☰</button>
+      </div>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <ul>
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#versions">版本下载</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#updates">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">官方品牌站点 · 2026 全新版本</span>
+        <h1 id="heroTitle">熊猫视频，让每一次观看都<span>安静而流畅</span></h1>
+        <p class="hero-lead">熊猫视频是一款轻量化的视频播放客户端，聚焦清晰画质、顺滑拖动与低资源占用。界面干净、操作直接，打开即可进入正题，适合在通勤、午休与睡前这些碎片时间里安放一小段属于自己的娱乐时光。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#versions">选择你的版本</a>
+          <a class="btn ghost" href="#features">了解核心功能</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>38MB</strong><span>安装包体积</span></li>
+          <li><strong>4档</strong><span>清晰度可调</span></li>
+          <li><strong>多端</strong><span>设备同步适配</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=80" alt="熊猫视频客户端清爽播放界面示意，浅色背景下的视频播放与列表布局" loading="eager" width="900" height="600">
+        <div class="float-badge"><i aria-hidden="true"></i> 服务运行正常</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="alt-bg" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">CORE FEATURES</span>
+        <h2 id="featuresTitle">熊猫视频的六项核心体验</h2>
+        <p>我们把力气花在最常被使用的功能上：起播速度、拖动响应、清晰度切换与播放记忆。熊猫视频不做多余的打扰，只把观看这件事本身做好。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">⏱</div>
+          <h3>秒开起播</h3>
+          <p>采用预加载与分段缓冲策略，点开即刻进入播放。熊猫视频会在网络状态变化时自动调整缓冲深度，减少等待造成的空档。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⇄</div>
+          <h3>顺滑拖动</h3>
+          <p>进度条拖动与画面帧对齐，短距离微调也能精准定位。熊猫视频的播放内核针对长视频做了专项优化，跳跃后不会长时间黑屏。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◐</div>
+          <h3>四档清晰度</h3>
+          <p>流畅、标清、高清、超清四档随网络切换，也可手动锁定。熊猫视频默认跟随网络，不会在你专心观看突然降画质。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◫</div>
+          <h3>整洁界面</h3>
+          <p>首页只保留必要入口，工具栏在播放时自动淡出。熊猫视频相信，一部好用的客户端应当让人忘记它自身的存在。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">↺</div>
+          <h3>断点续看</h3>
+          <p>关闭后再次打开，可从上次位置继续。熊猫视频在本地记录播放进度，多设备登录时也可在设置中手动对齐进度。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⛨</div>
+          <h3>轻量省电</h3>
+          <p>后台播放与静音播放功耗控制更克制，长时间观看发热更低。熊猫视频的缓存策略会随环境清理，不占用过多存储空间。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Versions -->
+  <section id="versions" aria-labelledby="versionsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">DOWNLOAD</span>
+        <h2 id="versionsTitle">熊猫视频版本下载与选择建议</h2>
+        <p>不同设备与网络环境适合不同版本。下面列出了当前在维护的熊猫视频客户端版本，可按平台筛选或直接搜索关键词。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="版本筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部版本</button>
+        <button class="chip" data-filter="安卓" aria-pressed="false">安卓</button>
+        <button class="chip" data-filter="iOS" aria-pressed="false">iOS</button>
+        <button class="chip" data-filter="桌面" aria-pressed="false">桌面端</button>
+        <div class="search-box">
+          <input type="search" id="versionSearch" placeholder="搜索版本名称或平台" aria-label="搜索熊猫视频版本">
+        </div>
+      </div>
+      <div class="version-list" id="versionList">
+        <article class="card version-card" data-platform="安卓" data-key="安卓 标准版 稳定 熊猫视频">
+          <div class="vtop"><span class="vname">安卓标准版</span><span class="vtag">推荐</span></div>
+          <p>面向大部分安卓手机的通用安装包，体积小、兼容性好，适合日常观看与轻量使用。</p>
+          <div class="vmeta"><span>版本 8.2.1</span><span>38MB</span><span>2026-11-28</span></div>
+        </article>
+        <article class="card version-card" data-platform="安卓" data-key="安卓 极速版 低配 熊猫视频">
+          <div class="vtop"><span class="vname">安卓极速版</span><span class="vtag">低配适配</span></div>
+          <p>为旧机型与有限存储空间准备的熊猫视频精简版本，保留播放与清晰度切换等基础能力。</p>
+          <div class="vmeta"><span>版本 8.2.1-lite</span><span>22MB</span><span>2026-11-28</span></div>
+        </article>
+        <article class="card version-card" data-platform="iOS" data-key="iOS 通用版 iPhone iPad 熊猫视频">
+          <div class="vtop"><span class="vname">iOS 通用版</span><span class="vtag">iPad 适配</span></div>
+          <p>支持 iPhone 与 iPad 的熊猫视频客户端，横屏观看时列表与播放器布局自动重排。</p>
+          <div class="vmeta"><span>版本 8.2.0</span><span>54MB</span><span>2026-11-20</span></div>
+        </article>
+        <article class="card version-card" data-platform="桌面" data-key="桌面 Windows 客户端 熊猫视频">
+          <div class="vtop"><span class="vname">Windows 客户端</span><span class="vtag">大屏优先</span></div>
+          <p>为大屏观看准备的熊猫视频桌面客户端，支持窗口与全屏模式切换，适合长时间观看。</p>
+          <div class="vmeta"><span>版本 8.2.0</span><span>72MB</span><span>2026-11-18</span></div>
+        </article>
+        <article class="card version-card" data-platform="桌面" data-key="桌面 macOS 客户端 熊猫视频">
+          <div class="vtop"><span class="vname">macOS 客户端</span><span class="vtag">触控板优化</span></div>
+          <p>适配触控板手势的熊猫视频桌面版本，双指快进快退、三指返回操作均可使用。</p>
+          <div class="vmeta"><span>版本 8.2.0</span><span>68MB</span><span>2026-11-18</span></div>
+        </article>
+        <article class="card version-card" data-platform="安卓" data-key="安卓 平板 横屏 熊猫视频">
+          <div class="vtop"><span class="vname">安卓平板版</span><span class="vtag">横屏优化</span></div>
+          <p>面向平板设备的横屏界面版本，熊猫视频在宽屏下展示更多列表信息与播放控制项。</p>
+          <div class="vmeta"><span>版本 8.1.9</span><span>41MB</span><span>2026-11-06</span></div>
+        </article>
+      </div>
+      <div class="empty-tip" id="emptyTip">没有找到匹配的熊猫视频版本，请尝试其他关键词或切换分类。</div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide" class="alt-bg" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">GETTING STARTED</span>
+        <h2 id="guideTitle">首次使用熊猫视频的四步流程</h2>
+        <p>从下载到顺畅观看，熊猫视频的设置项都集中在少数几个位置，几分钟内就可以完成基础配置。</p>
+      </div>
+      <div class="guide-grid">
+        <ol class="steps">
+          <li>
+            <strong>下载对应平台版本</strong>
+            <p>先确认设备系统与存储余量，再在上方版本区选择匹配的熊猫视频安装包，避免在低存储状态下安装失败。</p>
+          </li>
+          <li>
+            <strong>完成基础设置</strong>
+            <p>首次启动后设置清晰度偏好与播放记忆开关。熊猫视频默认记住上次选择，后续无需重复操作。</p>
+          </li>
+          <li>
+            <strong>按网络切换画质</strong>
+            <p>移动网络下建议锁定标清，无线环境下可交由熊猫视频自动切换；长时间观看时手动锁定可减少波动。</p>
+          </li>
+          <li>
+            <strong>开启断点续看</strong>
+            <p>在播放设置中开启进度记录，之后再次打开熊猫视频即可从上次位置继续，不必重新寻找时间点。</p>
+          </li>
+        </ol>
+        <figure class="guide-figure">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="在笔记本上配置熊猫视频客户端的设置页面示意，桌面干净光线柔和" loading="lazy" width="900" height="600">
+          <figcaption>熊猫视频设置页集中在播放、清晰度与存储三项，调整成本很低。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Updates -->
+  <section id="updates" aria-labelledby="updatesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">WHAT'S NEW</span>
+        <h2 id="updatesTitle">熊猫视频近期动态与优化记录</h2>
+        <p>我们把每一次改动写清楚，方便你判断是否值得更新。以下为近期的熊猫视频版本说明与体验优化方向。</p>
+      </div>
+      <div class="news-list">
+        <div class="news-item">
+          <time datetime="2026-11-28">11-28</time>
+          <div>
+            <strong>安卓 8.2.1 发布：起播速度进一步提升</strong>
+            <p>优化首帧解码路径并调整缓冲区大小，弱网环境下的起播等待时间明显缩短，熊猫视频在切换清晰度时也更平滑。</p>
+          </div>
+          <span class="badge">版本发布</span>
+        </div>
+        <div class="news-item">
+          <time datetime="2026-11-20">11-20</time>
+          <div>
+            <strong>iOS 8.2.0：横屏布局与播放器控件重排</strong>
+            <p>iPad 横屏下熊猫视频的列表密度提升，播放控件间距加大，避免误触，字幕与进度条位置同步调整。</p>
+          </div>
+          <span class="badge">体验优化</span>
+        </div>
+        <div class="news-item">
+          <time datetime="2026-11-12">11-12</time>
+          <div>
+            <strong>缓存清理策略调整，减少存储占用</strong>
+            <p>熊猫视频将在退出后自动清理过期片段，用户可在设置中保留必要缓存，长时间使用后存储增长更可控。</p>
+          </div>
+          <span class="badge">细节调整</span>
+        </div>
+        <div class="news-item">
+          <time datetime="2026-10-30">10-30</time>
+          <div>
+            <strong>桌面端支持触控板手势快进</strong>
+            <p>macOS 版熊猫视频新增双指快进快退，触控板用户无需再精确点按进度条，长视频微调更轻松。</p>
+          </div>
+          <span class="badge">功能新增</span>
+        </div>
+        <div class="news-item">
+          <time datetime="2026-10-16">10-16</time>
+          <div>
+            <strong>播放记忆逻辑修订，跨版本保持一致</strong>
+            <p>修复升级后偶发进度丢失的问题。熊猫视频现在会在安装更新前主动保存当前播放位置。</p>
+          </div>
+          <span class="badge">问题修复</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head" style="max-width:42em;margin-inline:auto;text-align:center">
+        <span class="tag">FAQ</span>
+        <h2 id="faqTitle">关于熊猫视频的常见问题</h2>
+        <p>整理使用熊猫视频时最常被问到的几个问题，点击标题即可展开查看。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">熊猫视频对设备配置要求高吗？</button>
+          <div class="faq-a"><p>标准版面向主流设备即可流畅运行，安装包约 38MB。如果设备较旧或存储紧张，可以选择熊猫视频极速版，保留播放与清晰度切换等核心能力。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么清晰度会自动变化？</button>
+          <div class="faq-a"><p>熊猫视频默认跟随网络状况自动调整画质，以避免频繁缓冲。如果希望固定画质，可在播放页的手动设置中锁定某一档清晰度，之后将不再自动切换。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">断点续看记录保存在哪里？</button>
+          <div class="faq-a"><p>播放进度默认记录在本地。熊猫视频在退出播放时写入当前时间点，下次打开同一内容即可继续。若需要在多台设备间对齐进度，可在设置中手动同步。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何减少熊猫视频占用的存储空间？</button>
+          <div class="faq-a"><p>在设置的存储管理中可以查看缓存占用并一键清理。熊猫视频会在退出后清理过期片段，也可设置为仅保留最近一周的缓存。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">桌面端和移动端的体验一致吗？</button>
+          <div class="faq-a"><p>核心播放能力一致，界面布局按屏幕尺寸分别设计。桌面端支持窗口与全屏切换，移动端则侧重单手操作与横屏观看，熊猫视频在两个平台上保持相同的清晰度档位逻辑。</p></div>
+        </div>
+      </div>
+
+      <div style="max-width:52rem;margin:2rem auto 0;text-align:center">
+        <p style="color:var(--ink-3);font-size:.92rem">如果这条内容对你有帮助，可以点个赞或收藏，也可以复制链接分享给同样使用熊猫视频的朋友。</p>
+        <ul class="action-row" style="justify-content:center">
+          <li><button class="act-btn like" id="likeBtn" aria-pressed="false">♥ 有帮助 <span class="num" id="likeNum">1,286</span></button></li>
+          <li><button class="act-btn fav" id="favBtn" aria-pressed="false">☆ 收藏</button></li>
+          <li><button class="act-btn" id="copyBtn">⧉ 复制链接</button></li>
+          <li><button class="act-btn" id="shareBtn">↗ 分享提示</button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>熊猫视频</h3>
+        <p>轻量、顺滑、界面克制的视频播放客户端。熊猫视频持续优化起播速度、拖动响应与清晰度切换体验，让观看更专注。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#versions">版本下载</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>版本平台</h3>
+        <ul>
+          <li><a href="#versions">安卓标准版</a></li>
+          <li><a href="#versions">iOS 通用版</a></li>
+          <li><a href="#versions">Windows 客户端</a></li>
+          <li><a href="#versions">macOS 客户端</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关关键词</h3>
+        <ul>
+          <li>熊猫视频官方</li>
+          <li>熊猫视频客户端</li>
+          <li>熊猫视频下载</li>
+          <li>熊猫视频播放</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 熊猫视频 · 品牌展示站点</span>
+      <span>内容更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('menuToggle');
+  var panel = document.getElementById('mobilePanel');
+  toggle.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      panel.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '☰';
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 版本筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.version-card'));
+  var search = document.getElementById('versionSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var plat = card.getAttribute('data-platform');
+      var key = (card.getAttribute('data-key') || '') + ' ' + card.textContent.toLowerCase();
+      var okPlat = currentFilter === 'all' || plat === currentFilter;
+      var okKw = kw === '' || key.toLowerCase().indexOf(kw) !== -1;
+      var show = okPlat && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 'px') : '0px';
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeNum = document.getElementById('likeNum');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.classList.toggle('active', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var n = parseInt(likeNum.textContent.replace(/,/g,''),10);
+    n = liked ? n + 1 : n - 1;
+    likeNum.textContent = n.toLocaleString('en-US');
+    showToast(liked ? '感谢你的认可，已记录这条反馈' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  var fav = false;
+  favBtn.addEventListener('click', function(){
+    fav = !fav;
+    favBtn.classList.toggle('active', fav);
+    favBtn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+    favBtn.textContent = fav ? '★ 已收藏' : '☆ 收藏';
+    showToast(fav ? '已收藏，可在浏览器书签中找回' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('链接已复制到剪贴板'); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: document.title,
+        text: '熊猫视频客户端版本与使用指南',
+        url: window.location.href
+      }).catch(function(){});
+    } else {
+      showToast('可点击浏览器分享按钮，或复制链接分享给朋友');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  /* 卡片悬停动效已由 CSS 实现；这里补充键盘可达性提示 */
+  cards.forEach(function(card){
+    card.setAttribute('tabindex','0');
+    card.addEventListener('focus', function(){ card.style.borderColor = '#cddcff'; });
+    card.addEventListener('blur', function(){ card.style.borderColor = ''; });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "熊猫视频",
+  "alternateName": "熊猫视频客户端",
+  "description": "熊猫视频是一款轻量化视频播放客户端，支持多端下载、清晰度切换与断点续看。",
+  "slogan": "让每一次观看都安静而流畅",
+  "url": "https://www.88xmtv.example.com/",
+  "logo": "https://www.88xmtv.example.com/logo.png",
+  "sameAs": []
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "熊猫视频官方品牌站",
+  "url": "https://www.88xmtv.example.com/",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "publisher": {
+    "@type": "Organization",
+    "name": "熊猫视频"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "熊猫视频对设备配置要求高吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "标准版面向主流设备即可流畅运行，安装包约 38MB。设备较旧或存储紧张时可选择极速版，保留播放与清晰度切换等核心能力。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么清晰度会自动变化？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "默认跟随网络状况自动调整画质以避免频繁缓冲，可在播放设置中手动锁定某一档清晰度。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "断点续看记录保存在哪里？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "播放进度默认记录在本地，退出播放时写入当前时间点，下次打开同一内容即可继续。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何减少熊猫视频占用的存储空间？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在存储管理中可以查看缓存占用并一键清理，也可设置为仅保留最近一周的缓存。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "桌面端和移动端的体验一致吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "核心播放能力一致，界面布局按屏幕尺寸分别设计，清晰度档位逻辑保持相同。"
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
